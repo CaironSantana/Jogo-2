@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confronto dos Guardiões</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="startScreen" class="start-screen">
+      <div class="start-card">
+        <div class="start-info">
+          <span class="badge">HTML + CSS + JavaScript puro</span>
+          <h1>Confronto dos Guardiões</h1>
+          <p>
+            Um jogo local de guerra para navegador. Dois jogadores duelam na arena com
+            flechadas, bola de fogo, ataque especial, defesa, vida, mana e alcance de ataque.
+          </p>
+
+          <div class="name-grid">
+            <label>
+              Nome do Guerreiro
+              <input id="nameP1" type="text" placeholder="Jogador 1" maxlength="16" />
+            </label>
+
+            <label>
+              Nome do Arqueiro
+              <input id="nameP2" type="text" placeholder="Jogador 2" maxlength="16" />
+            </label>
+          </div>
+
+          <button id="startBtn" class="primary-btn">Entrar na Arena</button>
+
+          <div class="controls-box">
+            <div>
+              <h3>Guerreiro</h3>
+              <p><strong>Mover:</strong> W A S D</p>
+              <p><strong>Bola de fogo:</strong> Espaço</p>
+              <p><strong>Especial:</strong> E</p>
+              <p><strong>Defender:</strong> Q</p>
+            </div>
+            <div>
+              <h3>Arqueiro</h3>
+              <p><strong>Mover:</strong> Setas do teclado</p>
+              <p><strong>Flechada:</strong> Num Lock 1</p>
+              <p><strong>Chuva de flechas:</strong> Num Lock 2</p>
+              <p><strong>Defender:</strong> Num Lock 3</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-preview">
+          <img src="assets/guerreiro.png" alt="Guerreiro vermelho" />
+          <img src="assets/arqueiro.png" alt="Arqueiro azul" />
+        </div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="game-screen hidden">
+      <header class="hud">
+        <div class="fighter-card red">
+          <div class="fighter-name" id="hudP1Name">Guerreiro</div>
+          <div class="bar-label">Vida</div>
+          <div class="bar"><span id="p1HpBar" class="hp"></span></div>
+          <div class="bar-label">Mana</div>
+          <div class="bar"><span id="p1ManaBar" class="mana"></span></div>
+          <div class="score">Acertos: <strong id="p1Score">0</strong></div>
+        </div>
+
+        <div class="center-hud">
+          <span class="round-label">Tempo</span>
+          <strong id="timer">90</strong>
+          <button id="restartBtn" class="secondary-btn">Reiniciar</button>
+        </div>
+
+        <div class="fighter-card blue">
+          <div class="fighter-name" id="hudP2Name">Arqueiro</div>
+          <div class="bar-label">Vida</div>
+          <div class="bar"><span id="p2HpBar" class="hp"></span></div>
+          <div class="bar-label">Mana</div>
+          <div class="bar"><span id="p2ManaBar" class="mana"></span></div>
+          <div class="score">Acertos: <strong id="p2Score">0</strong></div>
+        </div>
+      </header>
+
+      <section class="arena-shell">
+        <aside class="side-panel">
+          <h2>Modo Guerra</h2>
+          <p>
+            Não tem moedas. O objetivo é atacar o adversário. Cada golpe tem distância máxima:
+            se o ataque chegar perto do oponente, causa impacto, dano e efeito visual;
+            se estiver longe demais, ele desaparece.
+          </p>
+
+          <div class="tips">
+            <span>🔥 Bola de fogo: alcance médio e explosão ao chegar perto.</span>
+            <span>🏹 Flechada: rápida, longa e com rastro de impacto.</span>
+            <span>💥 Especial: maior área de efeito, porém gasta mais mana.</span>
+            <span>📏 O ataque só causa dano dentro do alcance.</span>
+            <span>🛡️ Defesa reduz o dano recebido.</span>
+            <span>⚔️ Vence quem derrotar o oponente ou tiver vantagem no tempo final.</span>
+          </div>
+        </aside>
+
+        <div id="arena" class="arena">
+          <div class="arena-darkness"></div>
+
+          <div id="p1" class="player warrior">
+            <img src="assets/guerreiro.png" alt="Guerreiro" />
+            <span class="shadow"></span>
+            <span class="shield-effect"></span>
+          </div>
+
+          <div id="p2" class="player archer">
+            <img src="assets/arqueiro.png" alt="Arqueiro" />
+            <span class="shadow"></span>
+            <span class="shield-effect"></span>
+          </div>
+
+          <div id="projectilesLayer" class="projectiles-layer"></div>
+          <div id="effectsLayer" class="effects-layer"></div>
+
+          <div id="messageBox" class="message-box hidden">
+            <h2 id="messageTitle">Fim de jogo</h2>
+            <p id="messageText"></p>
+            <button id="playAgainBtn" class="primary-btn">Jogar novamente</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
